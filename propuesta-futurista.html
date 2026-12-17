@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CyberShop | Propuesta futurista</title>
+  <meta name="description" content="Combos, apps y promociones de CyberShop." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="futurista.css" />
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true">
+    <span class="orb orb-one"></span>
+    <span class="orb orb-two"></span>
+    <span class="orb orb-three"></span>
+    <span class="grid-lines"></span>
+    <span class="stars"></span>
+    <div class="snow" id="snow"></div>
+    <div class="xmas-lights" id="xmasLights"></div>
+  </div>
+
+  <header class="hero">
+    <nav class="nav">
+      <a href="#" class="brand" aria-label="CyberShop inicio">
+        <span class="logo-wrap"><img id="brandLogo" class="brand-logo" src="logo-cybershop.png" alt="CyberShop logo"></span>
+        <span><strong>CyberShop</strong><small>Catálogo digital</small></span>
+      </a>
+      <a class="nav-cta" id="topWhatsapp" href="#" target="_blank" rel="noopener">WhatsApp</a>
+    </nav>
+
+<section class="hero-content">
+
+  <img
+    id="logosStrip"
+    class="logos-strip"
+    src="logos-cybershop-transparente.png"
+    alt="Apps disponibles"
+  >
+
+  <h1 class="hero-title">
+    Combos, Apps y Promociones de CyberShop
+  </h1>
+
+  <p class="hero-subtitle">
+    Precios especiales al combinar productos
+  </p>
+
+  </section>
+</header>
+
+  <main id="catalogo">
+    <section class="controls-panel" aria-label="Buscar y filtrar productos">
+      <input id="searchInput" type="search" placeholder="Buscar combo o app..." aria-label="Buscar productos" />
+      <select id="categorySelect" aria-label="Filtrar por categoría"><option value="Todos">Todos</option></select>
+    </section>
+
+    <section class="offers-section" id="offersSection">
+      <div class="section-heading">
+        <span>🔥 Ofertas especiales</span>
+        <p>Promociones destacadas por tiempo limitado.</p>
+      </div>
+      <div id="offersGrid" class="products-grid offers-grid" aria-live="polite"></div>
+    </section>
+
+    <section class="products-section">
+      <div class="section-heading">
+        <span>🔥Catalogo de productos</span>
+        <p>Los mejores precios.</p>
+      </div>
+      <div id="productsGrid" class="products-grid" aria-live="polite"></div>
+    </section>
+
+  </main>
+
+  <button class="cart-float" id="cartFloat" type="button" aria-label="Abrir carrito">
+    <span>🛒</span><strong id="cartCount">0</strong>
+  </button>
+
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Carrito temporal">
+    <div class="cart-header">
+      <div><strong>Tu combo</strong><small id="cartMode">Agrega productos para armar tu pedido</small></div>
+      <button id="closeCart" type="button" aria-label="Cerrar carrito">×</button>
+    </div>
+
+    <div class="cart-items" id="cartItems"></div>
+
+    <div class="cart-summary">
+      <div><span>Subtotal normal</span><strong id="cartSubtotal">$0</strong></div>
+      <div><span>Descuento combo</span><strong id="cartDiscount">$0</strong></div>
+      <div class="cart-total"><span>Total a pagar</span><strong id="cartTotal">$0</strong></div>
+    </div>
+
+    <a class="cart-whatsapp" id="cartWhatsapp" href="#" target="_blank" rel="noopener">Comprar combo por WhatsApp</a>
+    <button class="cart-clear" id="clearCart" type="button">Vaciar carrito</button>
+  </aside>
+
+  <div class="cart-overlay" id="cartOverlay"></div>
+
+  <footer class="footer"><p>© <span id="year"></span> CyberShop. Atención por WhatsApp.</p></footer>
+
+  <script src="productos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
