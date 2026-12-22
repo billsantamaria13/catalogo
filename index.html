@@ -4,7 +4,26 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CyberShop | Catálogo digital</title>
-  <meta name="description" content="Combos, apps y promociones de CyberShop." />
+  <meta name="description" content="Netflix, Disney+, Spotify, IA, licencias y más. Arma tu combo con precios especiales y paga con Bre-B." />
+  <meta name="theme-color" content="#01030a" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="favicon.png" />
+
+  <!-- Vista previa al compartir el link (WhatsApp, Facebook, Telegram, X) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="CyberShop" />
+  <meta property="og:locale" content="es_CO" />
+  <meta property="og:url" content="https://catalogo.cybershop.lat/" />
+  <meta property="og:title" content="CyberShop | Combos, Apps y Promociones" />
+  <meta property="og:description" content="Netflix, Disney+, Spotify, IA, licencias y más. Arma tu combo con precios especiales y paga con Bre-B." />
+  <meta property="og:image" content="https://catalogo.cybershop.lat/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="CyberShop: combos de apps de streaming, música, IA y licencias" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="CyberShop | Combos, Apps y Promociones" />
+  <meta name="twitter:description" content="Arma tu combo con precios especiales y paga con Bre-B." />
+  <meta name="twitter:image" content="https://catalogo.cybershop.lat/og-image.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -29,6 +48,15 @@
       </a>
       <a class="nav-cta" id="topWhatsapp" href="#" target="_blank" rel="noopener">WhatsApp</a>
     </nav>
+
+    <section class="promo-slider" id="promoSlider" aria-roledescription="carrusel" aria-label="Promociones" hidden>
+      <div class="slider-viewport">
+        <div class="slider-track" id="sliderTrack" aria-live="off"></div>
+        <button class="slider-arrow prev" id="sliderPrev" type="button" aria-label="Promoción anterior">‹</button>
+        <button class="slider-arrow next" id="sliderNext" type="button" aria-label="Siguiente promoción">›</button>
+      </div>
+      <div class="slider-dots" id="sliderDots"></div>
+    </section>
 
 <section class="hero-content">
 
@@ -56,6 +84,12 @@
       <select id="categorySelect" aria-label="Filtrar por categoría"><option value="Todos">Todos</option></select>
     </section>
 
+    <section class="plan-filter" aria-label="Filtrar por duración">
+      <button class="plan-pill active" type="button" data-plan="todos" aria-pressed="true">Todos</button>
+      <button class="plan-pill" type="button" data-plan="mensual" aria-pressed="false">📅 Servicios individuales <small>1 mes</small></button>
+      <button class="plan-pill" type="button" data-plan="largo" aria-pressed="false">💎 Descuentos <small>más de 1 mes</small></button>
+    </section>
+
     <section class="offers-section" id="offersSection">
       <div class="section-heading">
         <span>🔥 Ofertas especiales</span>
@@ -66,10 +100,26 @@
 
     <section class="products-section">
       <div class="section-heading">
-        <span>🔥Catalogo de productos</span>
-        <p>Los mejores precios.</p>
+        <span id="catalogTitle">🔥 Catálogo de productos</span>
+        <p id="catalogSubtitle">Los mejores precios.</p>
       </div>
       <div id="productsGrid" class="products-grid" aria-live="polite"></div>
+    </section>
+
+    <section class="payment-section" id="pagos" aria-labelledby="pagosTitulo">
+      <div class="payment-card">
+        <div class="breb-mark" aria-hidden="true"><span>Bre-B</span></div>
+        <div class="payment-text">
+          <span class="payment-kicker">Medio de pago</span>
+          <h2 id="pagosTitulo">Paga con Bre-B</h2>
+          <p id="brebTexto">Transferencia inmediata desde la app de tu banco o billetera digital, a cualquier hora. Al confirmar tu pedido por WhatsApp te compartimos nuestra llave Bre-B.</p>
+          <div class="breb-llave" id="brebLlave" hidden>
+            <span>Llave Bre-B</span>
+            <strong id="brebLlaveValor"></strong>
+            <button type="button" id="brebCopiar">Copiar</button>
+          </div>
+        </div>
+      </div>
     </section>
 
   </main>
@@ -92,6 +142,7 @@
       <div class="cart-total"><span>Total a pagar</span><strong id="cartTotal">$0</strong></div>
     </div>
 
+    <p class="cart-pay">🏦 Pagas con <strong>Bre-B</strong> · transferencia inmediata</p>
     <a class="cart-whatsapp" id="cartWhatsapp" href="#" target="_blank" rel="noopener">Comprar combo por WhatsApp</a>
     <button class="cart-clear" id="clearCart" type="button">Vaciar carrito</button>
   </aside>

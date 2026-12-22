@@ -4,7 +4,49 @@ window.CONFIG = {
   logoUrl: "logo-cybershop.png",
   logosStripUrl: "logos-cybershop-transparente.png",
   mensajeBase: "Hola, estoy interesado en comprar este combo:",
+  // Tu llave Bre-B (celular, cédula, correo o alfanumérica). Si la dejas vacía,
+  // la web dice que la llave se envía por WhatsApp al confirmar el pedido.
+  llaveBreB: "",
 };
+
+// ==============================
+// 🖼️ SLIDER DE PROMOCIONES (arriba de la página)
+// imagen:      1600 × 600 px (computador)
+// imagenMovil: 1080 × 1080 px (celular, opcional; misma medida de un post de Instagram)
+// JPG o WebP de máximo 300 KB. Plantillas con la zona segura en /slides/plantillas/
+//
+// Botón del slide (elige una acción o ninguna):
+//   producto: "Netflix 3 Meses"   → lo agrega al carrito (nombre exacto)
+//   filtro: "mensual" | "largo"   → muestra 1 mes o más de 1 mes
+//   categoria: "IA"               → filtra por categoría
+//   enlace: "https://..."         → abre un enlace
+//   boton: "Texto del botón"      → opcional
+// Para quitar el slider deja la lista vacía: window.slides = [];
+// ==============================
+
+window.slides = [
+  {
+    imagen: "./slides/promo-3-meses-1600x600.jpg",
+    imagenMovil: "./slides/promo-3-meses-1080x1080.jpg",
+    alt: "Planes de 3 meses desde $15.000",
+    filtro: "largo",
+    boton: "Ver planes"
+  },
+  {
+    imagen: "./slides/promo-netflix-1600x600.jpg",
+    imagenMovil: "./slides/promo-netflix-1080x1080.jpg",
+    alt: "Netflix 3 meses a $39.000, antes $45.000",
+    producto: "Netflix 3 Meses",
+    boton: "Agregar al carrito"
+  },
+  {
+    imagen: "./slides/promo-combo-1600x600.jpg",
+    imagenMovil: "./slides/promo-combo-1080x1080.jpg",
+    alt: "Arma tu combo con 2 o más productos y paga con Bre-B",
+    filtro: "mensual",
+    boton: "Ver servicios"
+  }
+];
 
 window.productos = [
 
@@ -188,6 +230,14 @@ window.productos = [
     logo: "./logos/IPTV.png"
   },
 
+  {
+    nombre: "DirecTV GO 1 Mes",
+    categoria: "Películas/Series",
+    precio: 35000,
+    precioCombo: 35000,
+    logo: "./logos/DirecTV.png"
+  },
+
   // ==============================
   // 🎵 MÚSICA
   // ==============================
@@ -209,17 +259,6 @@ window.productos = [
     precio: 12000,
     precioCombo: 10000,
     logo: "./logos/Spotify.png"
-  },
-
-  {
-    nombre: "Youtube 6 Meses",
-    categoria: "Música",
-    precio: 60000,
-    precioCombo: 60000,
-    precioAnterior: 72000,
-    logo: "./logos/Youtube.png",
-    destacado: true,
-    esOferta: true
   },
 
   {
@@ -265,17 +304,6 @@ window.productos = [
   },
 
   {
-    nombre: "Google Gemini AI Pro 12 Meses",
-    categoria: "IA",
-    precio: 250000,
-    precioCombo: 250000,
-    precioAnterior: 300000,
-    logo: "./logos/Gemini.png",
-    destacado: true,
-    esOferta: true
-  },
-
-  {
     nombre: "Gemini AI Pro con VEO 1 Mes",
     categoria: "IA",
     precio: 40000,
@@ -297,6 +325,30 @@ window.productos = [
     precio: 30000,
     precioCombo: 25000,
     logo: "./logos/Perplexity.png"
+  },
+
+  {
+    nombre: "Google Flow 45.000 Créditos 1 Mes",
+    categoria: "IA",
+    precio: 40000,
+    precioCombo: 40000,
+    logo: "./logos/Flow.png"
+  },
+
+  {
+    nombre: "ElevenReader 1 Mes",
+    categoria: "IA",
+    precio: 12000,
+    precioCombo: 12000,
+    logo: "./logos/ElevenReader.png"
+  },
+
+  {
+    nombre: "Muse AI 1B Tokens",
+    categoria: "IA",
+    precio: 20000,
+    precioCombo: 20000,
+    logo: "./logos/MuseAI.png"
   },
 
   // ==============================
@@ -360,6 +412,85 @@ window.productos = [
     logo: "./logos/Canva.png"
   },
 
+  {
+    nombre: "Picsart Pro 1 Mes",
+    categoria: "Herramientas",
+    precio: 20000,
+    precioCombo: 20000,
+    logo: "./logos/Picsart.png"
+  },
+
+  {
+    nombre: "iLovePDF 12 Meses",
+    categoria: "Herramientas",
+    precio: 30000,
+    precioCombo: 30000,
+    logo: "./logos/iLovePDF.png"
+  },
+
+  {
+    nombre: "Super Duolingo 12 Meses",
+    categoria: "Herramientas",
+    precio: 90000,
+    precioCombo: 90000,
+    logo: "./logos/Duolingo.png"
+  },
+
+  {
+    nombre: "n8n Starter 12 Meses",
+    categoria: "Herramientas",
+    precio: 300000,
+    precioCombo: 300000,
+    logo: "./logos/n8n.png"
+  },
+
+  // ==============================
+  // 🔑 LICENCIAS
+  // `permanente: true` = licencia sin vencimiento (sale en "más de 1 mes")
+  // ==============================
+
+  {
+    nombre: "Windows 10/11 Pro Original",
+    categoria: "Licencias",
+    precio: 50000,
+    precioCombo: 50000,
+    logo: "./logos/Windows.png",
+    permanente: true
+  },
+
+  {
+    nombre: "Office Pro Plus 2021 Original",
+    categoria: "Licencias",
+    precio: 50000,
+    precioCombo: 50000,
+    logo: "./logos/office.png",
+    permanente: true
+  },
+
+  {
+    nombre: "Antivirus McAfee Total Protection 1 Año",
+    categoria: "Licencias",
+    precio: 75000,
+    precioCombo: 75000,
+    logo: "./logos/McAfee.png"
+  },
+
+  {
+    nombre: "Office 365 Empresarial 12 Meses · 5 Licencias",
+    categoria: "Licencias",
+    precio: 300000,
+    precioCombo: 300000,
+    logo: "./logos/office.png"
+  },
+
+  {
+    nombre: "Office 365 Empresarial 12 Meses · 10 Licencias",
+    categoria: "Licencias",
+    precio: 500000,
+    precioCombo: 500000,
+    logo: "./logos/office.png"
+  },
+
   // ==============================
   // 🎮 GAMING
   // ==============================
@@ -381,6 +512,14 @@ window.productos = [
     precio: 35000,
     precioCombo: 30000,
     logo: "./logos/Xbox.png"
+  },
+
+  {
+    nombre: "Discord Nitro 1 Mes",
+    categoria: "Gaming",
+    precio: 12000,
+    precioCombo: 12000,
+    logo: "./logos/Discord.png"
   }
 
 ];
